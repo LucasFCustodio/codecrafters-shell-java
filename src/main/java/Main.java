@@ -8,11 +8,13 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         String input = scanner.nextLine();
 
+        System.out.println("$ ");
+
         for (int i = 0; i < 1; i++) {
-            System.out.println("$ ");
             input = scanner.nextLine();
             System.out.println(input + ": command not found");
             i--;
+            System.out.println("$ ");
         }
     }
 }
