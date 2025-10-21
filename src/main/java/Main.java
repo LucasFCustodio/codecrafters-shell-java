@@ -16,5 +16,7 @@ public class Main {
             i--;
             System.out.println("$ ");
         }
+
+        scanner.close();
     }
 }
