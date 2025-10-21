@@ -6,16 +6,23 @@ public class Main {
 
         Scanner scanner = new Scanner(System.in);
         String input;
+        String[] commands = {"exit 0", "exit 1"};
 
         System.out.print("$ ");
 
-        for (int i = 0; i < 1; i++) {
+        while (true) {
             input = scanner.nextLine();
-            System.out.println(input + ": command not found");
-            i--;
-            System.out.print("$ ");
+            if (input.equals(commands[0])) {
+                System.exit(0);
+                scanner.close();
+            } else if (input.equals(commands[1])) {
+                System.exit(1);
+                scanner.close();
+            }
+            else {
+                System.out.println(input + ": command not found");
+                System.out.print("$ ");
+            }
         }
-
-        scanner.close();
     }
 }
