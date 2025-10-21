@@ -3,12 +3,11 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) throws Exception {
         // Uncomment this block to pass the first stage
-        System.out.print("$ ");
 
         Scanner scanner = new Scanner(System.in);
-        String input = scanner.nextLine();
+        String input;
 
-        System.out.println("$ ");
+        System.out.print("$ ");
 
         for (int i = 0; i < 1; i++) {
             input = scanner.nextLine();
