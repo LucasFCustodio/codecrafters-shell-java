@@ -13,8 +13,7 @@ public class Main {
             input = scanner.nextLine();
             System.out.println(input + ": command not found");
             i--;
-            System.out.println("$");
-            System.out.print(" ");
+            System.out.print("$ ");
         }
 
         scanner.close();
