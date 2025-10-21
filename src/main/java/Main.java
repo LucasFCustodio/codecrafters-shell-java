@@ -12,14 +12,14 @@ public class Main {
 
         while (true) {
             input = scanner.nextLine();
-            if (input.equals(commands[0])) {
+            if (input.equals(commands[0] + " 0")) {
                 System.exit(0);
                 scanner.close();
-            } else if (input.equals(commands[1] + " 0")) {
+            } else if (input.equals(commands[0] + " 1")) {
                 System.exit(1);
                 scanner.close();
             }
-            else if (input.startsWith(commands[1] + " 1")) {
+            else if (input.startsWith(commands[1])) {
                 System.out.println(input.substring(5));
                 System.out.print("$ ");
             }
