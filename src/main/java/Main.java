@@ -60,8 +60,6 @@ public class Main {
                             break;
                         }
                     }
-                    System.out.println(input.substring(5) + ": not found");
-                    System.out.print("$ ");
                 }
             }
             else {
