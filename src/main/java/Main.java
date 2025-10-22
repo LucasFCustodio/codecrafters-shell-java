@@ -2,6 +2,8 @@ import java.io.File;
 import java.util.Arrays;
 import java.util.Objects;
 import java.util.Scanner;
+import java.lang.ProcessBuilder;
+import java.util.List;
 
 public class Main {
     public static void main(String[] args) throws Exception {
@@ -68,8 +70,18 @@ public class Main {
                 }
             }
             else {
-                System.out.println(input + ": command not found");
-                System.out.print("$ ");
+                for (int i = 0; i < pathCommand.length; i++) {
+                    File file = new File(pathCommand[i], splitInput[1]);
+                    if (file.exists() && file.canExecute()) {
+                        ProcessBuilder processBuilder = new ProcessBuilder();
+                        List<String> commandList = Arrays.asList(splitInput);
+                        processBuilder.command(commandList);
+                        processBuilder.start();
+                    }
+                }
+                //Below is the code for command not found
+                //System.out.println(input + ": command not found");
+                //System.out.print("$ ");
             }
         }
     }
