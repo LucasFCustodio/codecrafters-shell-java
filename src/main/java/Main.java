@@ -63,7 +63,7 @@ public class Main {
                     }
                 }
                 if (found == false) {
-                    System.out.println(input + ": not found");
+                    System.out.println(splitInput[1] + ": not found");
                     System.out.print("$ ");
                 }
             }
