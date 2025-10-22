@@ -57,9 +57,14 @@ public class Main {
                         if (file.exists() && file.canExecute()) {
                             System.out.println(splitInput[1] + " is " + file.getAbsolutePath());
                             System.out.print("$ ");
+                            found = true;
                             break;
                         }
                     }
+                }
+                if (found == false) {
+                    System.out.println(input + ": not found");
+                    System.out.print("$ ");
                 }
             }
             else {
