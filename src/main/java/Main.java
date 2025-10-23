@@ -83,6 +83,7 @@ public class Main {
                         Process process = Runtime.getRuntime().exec(input.split(" "));
                         process.getInputStream().transferTo(System.out);
                         System.out.print("$ ");
+                        found = true;
                         break;
                     }
                 }
