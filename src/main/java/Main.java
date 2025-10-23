@@ -6,6 +6,7 @@ public class Main {
         // Uncomment this block to pass the first stage
 
         String input;
+        Scanner scanner = new Scanner(System.in);
         String[] commands = {"exit", "echo", "type", "pwd"};
         String[] splitInput;
         String pathCommands = System.getenv("PATH");
@@ -14,16 +15,17 @@ public class Main {
         System.out.print("$ ");
 
         while (true) {
-            Scanner scanner = new Scanner(System.in);
             input = scanner.nextLine();
             splitInput = input.split(" ");
             //code for the exit 0 command
             if (input.equals(commands[0] + " 0")) {
                 System.exit(0);
+                scanner.close();
             }
             //code for the exit 1 command
             else if (input.equals(commands[0] + " 1")) {
                 System.exit(1);
+                scanner.close();
             }
             //code for the echo command
             else if (input.startsWith(commands[1])) {
@@ -86,7 +88,6 @@ public class Main {
                 //System.out.println(input + ": command not found");
                 //System.out.print("$ ");
             }
-            scanner.close();
         }
     }
 }
