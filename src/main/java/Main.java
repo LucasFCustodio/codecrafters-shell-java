@@ -86,7 +86,7 @@ public class Main {
                         break;
                     }
                 }
-                if (false == false) {
+                if (found == false) {
                     System.out.println(input + ": command not found");
                     System.out.print("$ ");
                 }
