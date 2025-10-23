@@ -1,11 +1,5 @@
 import java.io.File;
-import java.util.Arrays;
-import java.util.Objects;
 import java.util.Scanner;
-import java.lang.ProcessBuilder;
-import java.util.List;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
 
 public class Main {
     public static void main(String[] args) throws Exception {
@@ -13,7 +7,7 @@ public class Main {
 
         Scanner scanner = new Scanner(System.in);
         String input;
-        String[] commands = {"exit", "echo", "type"};
+        String[] commands = {"exit", "echo", "type", "pwd"};
         String[] splitInput;
         String pathCommands = System.getenv("PATH");
         String[] pathCommand = pathCommands.split(":");
