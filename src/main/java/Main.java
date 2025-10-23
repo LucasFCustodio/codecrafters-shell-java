@@ -4,6 +4,8 @@ import java.util.Objects;
 import java.util.Scanner;
 import java.lang.ProcessBuilder;
 import java.util.List;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
 
 public class Main {
     public static void main(String[] args) throws Exception {
@@ -39,6 +41,7 @@ public class Main {
             //Code for the type command
             else if (input.startsWith(commands[2])) {
                 boolean found = false;
+                //Check if the command is a shell builtin
                 for (int i = 0; i < commands.length; i++) {
                     if (input.substring(5).startsWith(commands[i])) {
                         System.out.println(input.substring(5) + " is a shell builtin");
@@ -69,17 +72,19 @@ public class Main {
                     System.out.print("$ ");
                 }
             }
+            //The code for this else is not right. Need to change
             else {
                 for (int i = 0; i < pathCommand.length; i++) {
-                    File file = new File(pathCommand[i], splitInput[1]);
-                    if (file.exists() && file.canExecute()) {
-                        ProcessBuilder processBuilder = new ProcessBuilder();
-                        List<String> commandList = Arrays.asList(splitInput);
-                        processBuilder.command(commandList);
-                        processBuilder.start();
+                    File file = new File(pathCommand[i], splitInput[0]);
+                    //If the program is found at that specific directory, and has execute permissions
+                    //then create a process instance, execute it, and print it to System.out
+                    if (file.exists() && file.canExecute()) {                                                
+                        Process process = Runtime.getRuntime().exec(input.split(" "));
+                        process.getInputStream().transferTo(System.out);
+                        break;
                     }
                 }
-                //Below is the code for command not found
+                //Below is the code for command not
                 //System.out.println(input + ": command not found");
                 //System.out.print("$ ");
             }
