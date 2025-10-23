@@ -30,6 +30,7 @@ public class Main {
             //code for the echo command
             else if (input.startsWith(commands[1])) {
                 System.out.println(input.substring(5));
+                System.out.print("$ ");
             }
             //Code for the type command
             else if (input.startsWith(commands[2])) {
@@ -54,6 +55,7 @@ public class Main {
                         File file = new File(pathCommand[i], splitInput[1]);
                         if (file.exists() && file.canExecute()) {
                             System.out.println(splitInput[1] + " is " + file.getAbsolutePath());
+                            System.out.print("$ ");
                             found = true;
                             break;
                         }
@@ -61,12 +63,15 @@ public class Main {
                 }
                 if (found == false) {
                     System.out.println(splitInput[1] + ": not found");
+                    System.out.print("$ ");
                 }
             }
             //Code for the pwd command
             else if (input.equals(commands[3])) {
                 System.out.println(System.getProperty("user.dir"));
+                System.out.print("$ ");
             }
+            
             //The code for this else is not right. Need to change
             else {
                 boolean found = false;
@@ -77,12 +82,14 @@ public class Main {
                     if (file.exists() && file.canExecute()) {                                                
                         Process process = Runtime.getRuntime().exec(input.split(" "));
                         process.getInputStream().transferTo(System.out);
+                        System.out.print("$ ");
                         found = true;
                         break;
                     }
                 }
                 if (found == false) {
                     System.out.println(input + ": command not found");
+                    System.out.print("$ ");
                 }
                 //Below is the code for command not
                 //System.out.println(input + ": command not found");
