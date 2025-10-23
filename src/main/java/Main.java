@@ -20,12 +20,10 @@ public class Main {
             //code for the exit 0 command
             if (input.equals(commands[0] + " 0")) {
                 System.exit(0);
-                scanner.close();
             }
             //code for the exit 1 command
             else if (input.equals(commands[0] + " 1")) {
                 System.exit(1);
-                scanner.close();
             }
             //code for the echo command
             else if (input.startsWith(commands[1])) {
@@ -66,6 +64,11 @@ public class Main {
                     System.out.print("$ ");
                 }
             }
+            //Code for the pwd command
+            else if (input.equals(commands[3])) {
+                System.out.println(System.getProperty("user.dir"));
+                System.out.print("$ ");
+            }
             //The code for this else is not right. Need to change
             else {
                 boolean found = false;
@@ -89,6 +92,7 @@ public class Main {
                 //System.out.println(input + ": command not found");
                 //System.out.print("$ ");
             }
+            scanner.close();
         }
     }
 }
