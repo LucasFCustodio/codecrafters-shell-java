@@ -36,6 +36,7 @@ public class Main {
                 for (int i = 0; i < commands.length; i++) {
                     if (input.substring(5).startsWith(commands[i])) {
                         System.out.println(input.substring(5) + " is a shell builtin");
+                        System.out.print("$ ");
                         found = true;
                         break;
                     }
