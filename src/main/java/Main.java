@@ -92,6 +92,7 @@ public class Main {
                 //System.out.println(input + ": command not found");
                 //System.out.print("$ ");
             }
+            System.out.print("$ ");
             scanner.close();
         }
     }
