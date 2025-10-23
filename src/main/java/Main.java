@@ -5,7 +5,6 @@ public class Main {
     public static void main(String[] args) throws Exception {
         // Uncomment this block to pass the first stage
 
-        Scanner scanner = new Scanner(System.in);
         String input;
         String[] commands = {"exit", "echo", "type", "pwd"};
         String[] splitInput;
@@ -15,6 +14,7 @@ public class Main {
         System.out.print("$ ");
 
         while (true) {
+            Scanner scanner = new Scanner(System.in);
             input = scanner.nextLine();
             splitInput = input.split(" ");
             //code for the exit 0 command
