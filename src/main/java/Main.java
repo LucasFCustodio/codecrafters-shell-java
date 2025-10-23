@@ -81,6 +81,7 @@ public class Main {
                     if (file.exists() && file.canExecute()) {                                                
                         Process process = Runtime.getRuntime().exec(input.split(" "));
                         process.getInputStream().transferTo(System.out);
+                        System.out.print("$ ");
                         break;
                     }
                 }
