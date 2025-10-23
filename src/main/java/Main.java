@@ -74,6 +74,7 @@ public class Main {
             }
             //The code for this else is not right. Need to change
             else {
+                boolean found = false;
                 for (int i = 0; i < pathCommand.length; i++) {
                     File file = new File(pathCommand[i], splitInput[0]);
                     //If the program is found at that specific directory, and has execute permissions
@@ -84,6 +85,10 @@ public class Main {
                         System.out.print("$ ");
                         break;
                     }
+                }
+                if (false == false) {
+                    System.out.println(input + ": command not found");
+                    System.out.print("$ ");
                 }
                 //Below is the code for command not
                 //System.out.println(input + ": command not found");
