@@ -73,7 +73,7 @@ public class Main {
             }
             //Code for the cd command
             else if (input.startsWith("cd")) {
-                System.setProperty("user.dir", pathCommand[1]);
+                cd(splitInput[1]);
                 System.out.print("$ ");
             }
             //Code for executing outside programs
@@ -99,6 +99,16 @@ public class Main {
                 //System.out.println(input + ": command not found");
                 //System.out.print("$ ");
             }
+        }
+    }
+
+    //cd function
+    private static void cd(String newDirectory) {
+        File dir = new File(newDirectory);
+        if (dir.exists() && dir.isDirectory()) {
+            System.setProperty("user.dir", dir.getAbsolutePath());
+        } else {
+            System.out.println("cd: no such file or directory: " + newDirectory);
         }
     }
 }
