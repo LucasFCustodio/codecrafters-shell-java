@@ -7,7 +7,7 @@ public class Main {
 
         String input;
         Scanner scanner = new Scanner(System.in);
-        String[] commands = {"exit", "echo", "type", "pwd"};
+        String[] commands = {"exit", "echo", "type", "pwd", "cd"};
         String[] splitInput;
         String pathCommands = System.getenv("PATH");
         String[] pathCommand = pathCommands.split(":");
@@ -71,8 +71,12 @@ public class Main {
                 System.out.println(System.getProperty("user.dir"));
                 System.out.print("$ ");
             }
-            
-            //The code for this else is not right. Need to change
+            //Code for the cd command
+            else if (input.startsWith("cd")) {
+                System.setProperty("user.dir", pathCommand[1]);
+                System.out.print("$ ");
+            }
+            //Code for executing outside programs
             else {
                 boolean found = false;
                 for (int i = 0; i < pathCommand.length; i++) {
